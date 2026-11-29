@@ -18,6 +18,7 @@ const geistMono = Geist_Mono({
 const siteTitle = `${portfolioData.name} - ${portfolioData.title} Portfolio`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://deron-portfolio.el2k6xjp6.com"),
   title: siteTitle,
   description: portfolioData.summary,
   openGraph: {
@@ -26,7 +27,9 @@ export const metadata: Metadata = {
     siteName: `${portfolioData.name} Portfolio`,
     locale: "en_SG",
     type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: siteTitle }],
   },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
