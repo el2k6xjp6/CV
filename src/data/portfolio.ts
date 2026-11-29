@@ -90,6 +90,7 @@ export const portfolioData: PortfolioData = {
     {
       title: 'Edge-Based Stock Monitoring System',
       description: 'A serverless financial data platform built on Cloudflare Workers for real-time stock analysis and tracking.',
+      url: 'https://portfolio-demo.el2k6xjp6.com/',
       techStack: ['Cloudflare Workers', 'D1', 'KV Storage', 'GitHub Actions', 'Hugging Face'],
       achievements: [
         'Architected a serverless data pipeline using GitHub Actions to automate daily stock data ingestion into Cloudflare D1 (SQL).',
@@ -100,6 +101,7 @@ export const portfolioData: PortfolioData = {
     {
       title: 'Drip Coffee Brew Timer',
       description: 'A minimalist, precision-focused brewing utility for specialty coffee enthusiasts.',
+      url: 'https://coffee.el2k6xjp6.com/en',
       techStack: ['Next.js', 'TypeScript', 'Cloudflare Pages'],
       achievements: [
         'Designed a high-performance, mobile-first web utility using Next.js and TypeScript, optimized for fast load times on the edge via Cloudflare.',

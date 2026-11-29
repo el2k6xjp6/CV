@@ -6,7 +6,8 @@ import { portfolioData } from '@/data/portfolio';
  */
 export function ResumePrint() {
   // Projects stay on the website only, keeping the PDF to two pages.
-  const { name, title, location, summary, experiences, skills, education, contact } = portfolioData;
+  const { name, title, location, summary, experiences, projects, skills, education, contact } = portfolioData;
+  const demos = projects.filter((p) => p.url);
 
   return (
     <div className="print-page hidden print:block bg-white text-black font-sans text-[10.5pt] leading-snug">
@@ -16,6 +17,17 @@ export function ResumePrint() {
         <p className="text-[9.5pt] mt-0.5">
           {contact.email} · {contact.linkedin.replace(/^https?:\/\//, '')}
         </p>
+        {demos.length > 0 && (
+          <p className="text-[9.5pt] mt-0.5">
+            {demos.map((p, i) => (
+              <span key={p.url}>
+                {i > 0 && ' · '}
+                {p.title.replace(/ \(Freelance\)/, '')}:{' '}
+                <a href={p.url} className="underline">{p.url!.replace(/^https?:\/\//, '')}</a>
+              </span>
+            ))}
+          </p>
+        )}
       </header>
 
       <PrintSection title="Summary">
