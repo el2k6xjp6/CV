@@ -1,18 +1,22 @@
-import { portfolioData } from '@/data/portfolio';
+import { getPortfolio } from '@/data';
+import { UI, type Lang } from '@/i18n';
 import { ExperienceCard } from '@/components/ExperienceCard';
 import { ProjectCard } from '@/components/ProjectCard';
 import { Section } from '@/components/Section';
 import { SkillsGrid } from '@/components/SkillsGrid';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import ThemeToggle from '@/components/ThemeToggle';
+import LanguageToggle from '@/components/LanguageToggle';
 import NavLinks from '@/components/NavLinks';
 import ExportPdfButton from '@/components/ExportPdfButton';
 import { ResumePrint } from '@/components/ResumePrint';
 
-export default function Home() {
+export default function CvPage({ lang }: { lang: Lang }) {
+  const portfolioData = getPortfolio(lang);
+  const ui = UI[lang];
   return (
     <>
-    <ResumePrint />
+    <ResumePrint lang={lang} />
     <div className="min-h-screen bg-bg-page text-text-main font-sans relative print:hidden">
       {/* Sticky Header */}
       <header className="sticky top-0 z-20 w-full backdrop-blur-md bg-bg-page/70 border-b border-border-subtle shadow-sm">
@@ -21,10 +25,11 @@ export default function Home() {
             <span className="text-text-muted">~/</span>deron
           </span>
           <div className="flex-1 min-w-0 overflow-x-auto scrollbar-hide">
-            <NavLinks />
+            <NavLinks labels={ui.nav} />
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
-            <ExportPdfButton />
+            <ExportPdfButton label={ui.exportPdf} fileName={ui.pdfFileName} />
+            <LanguageToggle lang={lang} label={ui.language} />
             <ThemeToggle />
           </div>
         </nav>
@@ -64,7 +69,7 @@ export default function Home() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
             </span>
-            <span className="font-mono text-xs text-emerald-500">Available for opportunities</span>
+            <span className="font-mono text-xs text-emerald-500">{ui.available}</span>
             <span className="font-mono text-xs text-text-muted">· {portfolioData.location}</span>
           </div>
 
@@ -77,7 +82,7 @@ export default function Home() {
       {/* Main Content Wrapper */}
       <div id="main-content">
         {/* Contact Section */}
-        <Section title="Contact" className="bg-bg-page" id="contact">
+        <Section title={ui.sections.contact} className="bg-bg-page" id="contact">
           <div className="sm:ml-8 flex flex-col gap-3 text-text-main font-mono text-sm">
             <a href={`mailto:${portfolioData.contact.email}`} className="flex items-center gap-2 hover:text-indigo-400 transition-colors group">
               <span className="text-indigo-500 group-hover:text-indigo-400">$</span>
@@ -98,28 +103,28 @@ export default function Home() {
         </Section>
 
         {/* Experience Section */}
-        <Section title="Experience" className="bg-bg-page" id="experience">
+        <Section title={ui.sections.experience} className="bg-bg-page" id="experience">
           {portfolioData.experiences.map((exp, idx) => (
-            <ExperienceCard key={idx} experience={exp} />
+            <ExperienceCard key={idx} experience={exp} ariaLabel={ui.experienceAt(exp.company)} />
           ))}
         </Section>
 
         {/* Projects Section */}
-        <Section title="Projects" className="bg-bg-page" id="projects">
+        <Section title={ui.sections.projects} className="bg-bg-page" id="projects">
           {portfolioData.projects.map((project, idx) => (
-            <ProjectCard key={idx} project={project} />
+            <ProjectCard key={idx} project={project} ariaLabel={ui.projectLabel(project.title)} />
           ))}
         </Section>
 
         {/* Skills Section */}
-        <Section title="Skills" className="bg-bg-card border-y border-border-subtle" id="skills">
+        <Section title={ui.sections.skills} className="bg-bg-card border-y border-border-subtle" id="skills">
           <div className="sm:ml-8">
             <SkillsGrid skills={portfolioData.skills} />
           </div>
         </Section>
 
         {/* Education Section */}
-        <Section title="Education" className="bg-bg-page" id="education">
+        <Section title={ui.sections.education} className="bg-bg-page" id="education">
           <ul className="sm:ml-8 space-y-4">
             {portfolioData.education.map((edu, idx) => (
               <li key={edu.institution + idx} className="border-l-2 border-indigo-500/60 pl-4">

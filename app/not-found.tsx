@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Home, ArrowLeft } from 'lucide-react';
-import { portfolioData } from '@/data/portfolio';
+import { portfolioData } from '@/data';
 
 export default function NotFound() {
   return (

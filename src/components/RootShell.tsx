@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "../../app/globals.css";
 import { ThemeProvider } from "next-themes";
 import PwaRegister from "@/components/PwaRegister";
-import { portfolioData } from "@/data/portfolio";
+import { htmlLang, type Lang } from "@/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,26 +14,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteTitle = `${portfolioData.name} - ${portfolioData.title} Portfolio`;
-
-export const metadata: Metadata = {
-  metadataBase: new URL("https://deron-portfolio.el2k6xjp6.com"),
-  title: siteTitle,
-  description: portfolioData.summary,
-  openGraph: {
-    title: siteTitle,
-    description: portfolioData.summary,
-    siteName: `${portfolioData.name} Portfolio`,
-    locale: "en_SG",
-    type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: siteTitle }],
-  },
-  twitter: { card: "summary_large_image", images: ["/og.png"] },
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={htmlLang(lang)} suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#6366f1" />

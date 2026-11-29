@@ -1,6 +1,6 @@
 import { PortfolioData } from '@/types';
 
-export const portfolioData: PortfolioData = {
+export const portfolioEn: PortfolioData = {
   name: 'Deron Kao',
   title: 'Senior Software Engineer',
   location: 'Singapore',

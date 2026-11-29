@@ -44,11 +44,14 @@ Open [http://localhost:3000](http://localhost:3000).
 ```
 app/
   globals.css          # theme tokens and print styles
-  layout.tsx           # root layout and metadata
-  page.tsx             # the single page
+  (en)/                # English layout + page  -> /
+  zh/                  # Traditional Chinese layout + page -> /zh
   error.tsx, not-found.tsx
 src/
   components/
+    CvPage.tsx         # the page, rendered once per language
+    RootShell.tsx      # <html>, fonts, theme provider (shared by both layouts)
+    LanguageToggle.tsx # EN | 中 (plain links between / and /zh)
     CardParts.tsx      # shared card shell, tech tags, bullet list
     ExperienceCard.tsx
     ProjectCard.tsx
@@ -59,8 +62,12 @@ src/
     NavLinks.tsx
     ThemeToggle.tsx
     PwaRegister.tsx
-  data/portfolio.ts    # all CV content
-  lib/format.ts
+  data/
+    portfolio.en.ts    # English CV content (source of truth)
+    portfolio.zh.ts    # Traditional Chinese text, reuses tech names/links from en
+    index.ts           # getPortfolio(lang)
+  i18n/index.ts        # Lang type, UI strings, html lang / og locale
+  lib/format.ts, lib/metadata.ts
   types/index.ts
 public/
   manifest.json, sw.js, icons
@@ -68,7 +75,9 @@ public/
 
 ## Updating the CV
 
-Edit `src/data/portfolio.ts`. The page and the PDF export both read from it.
+Edit `src/data/portfolio.en.ts` (English) and `src/data/portfolio.zh.ts` (Traditional Chinese). The zh file reuses tech stacks, links and skill names from the English one and maps arrays by index, so keep the order of experiences, projects, skills and education in sync. UI labels live in `src/i18n/index.ts`. The page and the PDF export both read from these.
+
+The site is static, so the language is chosen by route (`/` English, `/zh` Traditional Chinese) rather than a cookie.
 
 ## Deployment
 

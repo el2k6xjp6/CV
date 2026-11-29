@@ -1,12 +1,14 @@
-import { portfolioData } from '@/data/portfolio';
+import { getPortfolio } from '@/data';
+import { UI, type Lang } from '@/i18n';
 
 /**
  * Plain, printer-friendly CV layout. Hidden on screen and shown only when
  * printing, so "Save as PDF" produces a clean, text-selectable (ATS-friendly) document.
  */
-export function ResumePrint() {
+export function ResumePrint({ lang }: { lang: Lang }) {
   // Projects stay on the website only, keeping the PDF to two pages.
-  const { name, title, location, summary, experiences, projects, skills, education, contact } = portfolioData;
+  const { name, title, location, summary, experiences, projects, skills, education, contact } = getPortfolio(lang);
+  const ui = UI[lang].print;
   const demos = projects.filter((p) => p.url);
 
   return (
@@ -34,11 +36,11 @@ export function ResumePrint() {
         )}
       </header>
 
-      <PrintSection title="Summary">
+      <PrintSection title={ui.summary}>
         <p>{summary}</p>
       </PrintSection>
 
-      <PrintSection title="Experience">
+      <PrintSection title={ui.experience}>
         {experiences.map((exp) => (
           <div key={exp.company + exp.period} className="mb-3 break-inside-avoid-page">
             <div className="flex justify-between gap-4">
@@ -53,7 +55,7 @@ export function ResumePrint() {
         ))}
       </PrintSection>
 
-      <PrintSection title="Skills">
+      <PrintSection title={ui.skills}>
         <ul className="space-y-0.5">
           {skills.map((s) => (
             <li key={s.category}>
@@ -63,7 +65,7 @@ export function ResumePrint() {
         </ul>
       </PrintSection>
 
-      <PrintSection title="Education">
+      <PrintSection title={ui.education}>
         {education.map((e) => (
           <div key={e.institution} className="flex justify-between gap-4">
             <span><span className="font-bold">{e.degree}</span>, {e.institution}</span>

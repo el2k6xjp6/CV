@@ -1,14 +1,11 @@
 "use client";
 
-const sections = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
-] as const;
+import type { UiText } from '@/i18n';
 
-export default function NavLinks() {
+const sectionIds = ['about', 'experience', 'projects', 'skills', 'contact'] as const;
+
+export default function NavLinks({ labels }: { labels: UiText['nav'] }) {
+  const sections = sectionIds.map((id) => ({ id, label: labels[id] }));
   return (
     <ul className="flex gap-6 text-sm font-medium flex-nowrap w-max">
       {sections.map(({ id, label }) => (

@@ -8,8 +8,8 @@ const TimelineLine = (
     </div>
 );
 
-export const ExperienceCard: React.FC<{ experience: Experience }> = ({ experience }) => (
-    <AnimatedCard ariaLabel={`Experience at ${experience.company}`} before={TimelineLine}>
+export const ExperienceCard: React.FC<{ experience: Experience; ariaLabel: string }> = ({ experience, ariaLabel }) => (
+    <AnimatedCard ariaLabel={ariaLabel} before={TimelineLine}>
         <header className="flex flex-col md:flex-row md:items-center justify-between mb-2">
             <div>
                 <h3 className="text-lg font-semibold text-text-main">{experience.company}</h3>

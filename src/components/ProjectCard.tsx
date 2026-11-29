@@ -2,8 +2,8 @@ import React from 'react';
 import { Project } from '@/types';
 import { AnimatedCard, BulletList, TechTags } from './CardParts';
 
-export const ProjectCard: React.FC<{ project: Project }> = ({ project }) => (
-    <AnimatedCard ariaLabel={`Project: ${project.title}`}>
+export const ProjectCard: React.FC<{ project: Project; ariaLabel: string }> = ({ project, ariaLabel }) => (
+    <AnimatedCard ariaLabel={ariaLabel}>
         <header className="mb-3">
             <h3 className="text-lg font-semibold text-text-main">{project.title}</h3>
             {project.url && (
