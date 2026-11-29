@@ -41,5 +41,6 @@ export interface PortfolioData {
   contact: {
     email: string;
     linkedin: string;
+    github: string;
   };
 }

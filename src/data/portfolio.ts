@@ -169,5 +169,6 @@ export const portfolioData: PortfolioData = {
   contact: {
     email: 'deron@el2k6xjp6.com',
     linkedin: 'https://linkedin.com/in/el2k6xjp6',
+    github: 'https://github.com/el2k6xjp6',
   },
 };

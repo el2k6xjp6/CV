@@ -3,7 +3,7 @@ import { ExperienceCard } from '@/components/ExperienceCard';
 import { ProjectCard } from '@/components/ProjectCard';
 import { Section } from '@/components/Section';
 import { SkillsGrid } from '@/components/SkillsGrid';
-import { Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import ThemeToggle from '@/components/ThemeToggle';
 import NavLinks from '@/components/NavLinks';
 import ExportPdfButton from '@/components/ExportPdfButton';
@@ -89,6 +89,11 @@ export default function Home() {
               <Linkedin size={14} />
               LinkedIn
             </a>
+            <a href={portfolioData.contact.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-indigo-400 transition-colors group">
+              <span className="text-indigo-500 group-hover:text-indigo-400">$</span>
+              <Github size={14} />
+              GitHub
+            </a>
           </div>
         </Section>
 
@@ -133,6 +138,9 @@ export default function Home() {
         <div className="flex gap-4 justify-center mb-1">
           <a href={portfolioData.contact.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">
             <Linkedin size={16} />
+          </a>
+          <a href={portfolioData.contact.github} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">
+            <Github size={16} />
           </a>
           <a href={`mailto:${portfolioData.contact.email}`} className="hover:text-indigo-400 transition-colors">
             <Mail size={16} />

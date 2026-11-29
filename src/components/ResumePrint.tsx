@@ -15,7 +15,7 @@ export function ResumePrint() {
         <h1 className="text-[20pt] font-bold leading-tight">{name}</h1>
         <p className="text-[11pt]">{title} · {location}</p>
         <p className="text-[9.5pt] mt-0.5">
-          {contact.email} · {contact.linkedin.replace(/^https?:\/\//, '')}
+          {contact.email} · {contact.linkedin.replace(/^https?:\/\//, '')} · {contact.github.replace(/^https?:\/\//, '')}
         </p>
         {demos.length > 0 && (
           <p className="text-[9.5pt] mt-0.5">
