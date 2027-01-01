@@ -20,11 +20,12 @@ export default function CvPage({ lang }: { lang: Lang }) {
     <div className="min-h-screen bg-bg-page text-text-main font-sans relative print:hidden">
       {/* Sticky Header */}
       <header className="sticky top-0 z-20 w-full backdrop-blur-md bg-bg-page/70 border-b border-border-subtle shadow-sm">
-        <nav className="max-w-3xl mx-auto flex items-center justify-between py-4 px-6 gap-4">
+        <nav className="max-w-4xl mx-auto flex flex-wrap lg:flex-nowrap items-center justify-between py-3 lg:py-4 px-6 sm:px-8 gap-x-4 gap-y-1">
           <span className="font-mono font-bold text-base tracking-tight flex-shrink-0 text-indigo-500">
             <span className="text-text-muted">~/</span>deron
           </span>
-          <div className="flex-1 min-w-0 overflow-x-auto scrollbar-hide">
+          {/* Below lg the links take their own row so none of them get clipped */}
+          <div className="order-last w-full lg:order-none lg:w-auto lg:flex-1">
             <NavLinks labels={ui.nav} />
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">

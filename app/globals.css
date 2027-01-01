@@ -41,16 +41,6 @@ body {
   animation: blink 1s step-start infinite;
 }
 
-/* Hide scrollbar while keeping scrolling functional */
-.scrollbar-hide {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;     /* Firefox */
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none; /* Chrome, Safari and Opera */
-}
-
 /* Printed CV (Export PDF): plain A4 page, always black on white.
    Zero page margin stops the browser printing its own header/footer
    (date, title, URL, page number) in the margin area; the spacing is

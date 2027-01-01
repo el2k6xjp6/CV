@@ -12,7 +12,7 @@ export const Section: React.FC<SectionProps> = ({ title, className = '', id, chi
     <section
         id={id}
         // Full-width outer band; takes the section background (bg-bg-card or bg-bg-page)
-        className={`w-full py-8 scroll-mt-24 ${className}`}
+        className={`w-full py-8 scroll-mt-28 lg:scroll-mt-24 ${className}`}
         aria-label={title}
     >
         {/* Inner container centres the content and limits its width */}
