@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getPortfolio } from '@/data';
 import { LANG_PATHS, UI, htmlLang, ogLocale, type Lang } from '@/i18n';
 
-const SITE_URL = 'https://deron-portfolio.el2k6xjp6.com';
+const SITE_URL = 'https://el2k6xjp6.com';
 
 /** 每個語言各自的 title / description / OG,並互相宣告 hreflang 與 canonical。 */
 export function buildMetadata(lang: Lang): Metadata {
