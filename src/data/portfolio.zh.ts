@@ -6,6 +6,12 @@ import { portfolioEn as en } from './portfolio.en';
  * 只翻譯敘述性文字,避免兩份資料各自漂移。
  * 陣列依「與英文版相同的順序」對應(經歷、專案、技能、學歷)。
  */
+/** Skill names that read better translated; the rest stay as in English. */
+const zhSkillNames: Record<string, string> = {
+  'Unit Testing': '單元測試',
+  'Security Remediation': '資安修補',
+};
+
 export const portfolioZh: PortfolioData = {
   ...en,
   title: '資深軟體工程師',
@@ -100,10 +106,17 @@ export const portfolioZh: PortfolioData = {
     },
   ],
 
-  skills: en.skills.map((skill, i) => ({
-    ...skill,
-    category: ['前端', '後端', '雲端與 DevOps', '資料庫'][i],
-  })),
+  skills: [
+    ...en.skills.slice(0, 4).map((skill, i) => ({
+      ...skill,
+      category: ['前端', '後端', '雲端與 DevOps', '資料庫'][i],
+      items: skill.items.map((item) => ({ ...item, name: zhSkillNames[item.name] ?? item.name })),
+    })),
+    {
+      category: 'AI 與自動化',
+      items: [{ name: 'LLM 資料管線' }, { name: 'AI 輔助 PR 審查' }],
+    },
+  ],
 
   education: [
     { ...en.education[0], institution: '國立交通大學', degree: '資訊科學碩士' },

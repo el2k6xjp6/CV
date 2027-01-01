@@ -120,7 +120,7 @@ export default function CvPage({ lang }: { lang: Lang }) {
         {/* Skills Section */}
         <Section title={ui.sections.skills} className="bg-bg-card border-y border-border-subtle" id="skills">
           <div className="sm:ml-8">
-            <SkillsGrid skills={portfolioData.skills} />
+            <SkillsGrid skills={portfolioData.skills} coreLabel={ui.coreSkill} />
           </div>
         </Section>
 

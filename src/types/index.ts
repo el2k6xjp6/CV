@@ -11,7 +11,8 @@ export interface Skill {
   category: string;
   items: Array<{
     name: string;
-    rating: number;
+    /** Main strengths; highlighted on the website. */
+    core?: boolean;
   }>;
 }
 

@@ -15,6 +15,7 @@ export const htmlLang = (lang: Lang): string => (lang === 'zh' ? 'zh-TW' : 'en')
 export const ogLocale = (lang: Lang): string => (lang === 'zh' ? 'zh_TW' : 'en_SG');
 
 export interface UiText {
+  coreSkill: string;
   nav: { about: string; experience: string; projects: string; skills: string; contact: string };
   sections: { contact: string; experience: string; projects: string; skills: string; education: string };
   print: { summary: string; experience: string; skills: string; education: string };
@@ -30,6 +31,7 @@ export interface UiText {
 
 export const UI: Record<Lang, UiText> = {
   en: {
+    coreSkill: 'core',
     nav: { about: 'About', experience: 'Experience', projects: 'Projects', skills: 'Skills', contact: 'Contact' },
     sections: { contact: 'Contact', experience: 'Experience', projects: 'Projects', skills: 'Skills', education: 'Education' },
     print: { summary: 'Summary', experience: 'Experience', skills: 'Skills', education: 'Education' },
@@ -43,6 +45,7 @@ export const UI: Record<Lang, UiText> = {
     siteName: (name) => `${name} Portfolio`,
   },
   zh: {
+    coreSkill: '主力',
     nav: { about: '關於', experience: '經歷', projects: '專案', skills: '技能', contact: '聯絡' },
     sections: { contact: '聯絡方式', experience: '工作經歷', projects: '專案', skills: '技能', education: '學歷' },
     print: { summary: '摘要', experience: '工作經歷', skills: '技能', education: '學歷' },
